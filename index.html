@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saniya Cafe — Experience Coffee Beyond Gravity</title>
+  <meta name="description" content="Saniya Cafe — A futuristic anti-gravity cafe experience. Bold coffee, zero gravity vibes." />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* ===== RESET & ROOT ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a12;
+      --bg-light: #111122;
+      --surface: rgba(255, 255, 255, 0.04);
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.10);
+      --text: #e8e8f0;
+      --text-muted: #9090aa;
+      --neon-purple: #b347ff;
+      --neon-blue: #47b3ff;
+      --neon-pink: #ff47b3;
+      --neon-cyan: #47ffd2;
+      --glow-purple: 0 0 30px rgba(179, 71, 255, 0.4);
+      --glow-blue: 0 0 30px rgba(71, 179, 255, 0.4);
+      --glow-pink: 0 0 30px rgba(255, 71, 179, 0.4);
+      --gradient-1: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+      --gradient-2: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+      --gradient-3: linear-gradient(135deg, var(--neon-blue), var(--neon-cyan));
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ===== CUSTOM CURSOR GLOW ===== */
+    .cursor-glow {
+      position: fixed;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(179, 71, 255, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s;
+    }
+
+    /* ===== ANIMATED BACKGROUND ===== */
+    .bg-animated {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: -2;
+      background: linear-gradient(135deg, #0a0a12 0%, #110a20 30%, #0a1525 60%, #0a0a12 100%);
+      background-size: 400% 400%;
+      animation: bgShift 20s ease infinite;
+    }
+
+    @keyframes bgShift {
+      0%,100% { background-position: 0% 50%; }
+      25% { background-position: 100% 0%; }
+      50% { background-position: 100% 100%; }
+      75% { background-position: 0% 100%; }
+    }
+
+    /* floating orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      z-index: -1;
+      animation: orbFloat 15s ease-in-out infinite;
+    }
+    .bg-orb:nth-child(1) { width: 500px; height: 500px; background: var(--neon-purple); top: -10%; left: -5%; animation-duration: 18s; }
+    .bg-orb:nth-child(2) { width: 400px; height: 400px; background: var(--neon-blue); top: 50%; right: -10%; animation-duration: 22s; animation-delay: -5s; }
+    .bg-orb:nth-child(3) { width: 350px; height: 350px; background: var(--neon-pink); bottom: -5%; left: 30%; animation-duration: 20s; animation-delay: -10s; }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.1); }
+      66% { transform: translate(-30px, 40px) scale(0.9); }
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      padding: 18px 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      backdrop-filter: blur(20px);
+      background: rgba(10, 10, 18, 0.6);
+      border-bottom: 1px solid var(--glass-border);
+      transition: var(--transition);
+    }
+    .navbar.scrolled {
+      padding: 12px 50px;
+      background: rgba(10, 10, 18, 0.9);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.6rem;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 35px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--gradient-1);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* mobile menu */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1100;
+    }
+    .menu-toggle span {
+      width: 28px; height: 2.5px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* ===== SECTIONS BASE ===== */
+    section { padding: 120px 60px; position: relative; }
+    .section-label {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 30px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 22px;
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      margin-bottom: 30px;
+      animation: fadeInUp 1s ease 0.2s both;
+    }
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      animation: fadeInUp 1s ease 0.4s both;
+    }
+    .hero-title span {
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--text-muted);
+      margin-bottom: 45px;
+      animation: fadeInUp 1s ease 0.6s both;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s ease 0.8s both;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      border-radius: 60px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary {
+      background: var(--gradient-1);
+      color: #fff;
+      box-shadow: var(--glow-purple), 0 8px 32px rgba(179, 71, 255, 0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 50px rgba(179, 71, 255, 0.5), 0 12px 40px rgba(179, 71, 255, 0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+    .btn-outline:hover {
+      border-color: var(--neon-purple);
+      box-shadow: var(--glow-purple);
+      transform: translateY(-3px);
+    }
+
+    /* floating cups */
+    .floating-elements {
+      position: absolute;
+      width: 100%; height: 100%;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .float-item {
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.15;
+      animation: floatItem 8s ease-in-out infinite;
+    }
+    .float-item:nth-child(1) { top: 15%; left: 8%; animation-duration: 7s; font-size: 3rem; }
+    .float-item:nth-child(2) { top: 25%; right: 12%; animation-duration: 9s; animation-delay: -2s; }
+    .float-item:nth-child(3) { bottom: 25%; left: 15%; animation-duration: 11s; animation-delay: -4s; }
+    .float-item:nth-child(4) { top: 60%; right: 8%; animation-duration: 8s; animation-delay: -1s; font-size: 2rem; }
+    .float-item:nth-child(5) { top: 10%; left: 45%; animation-duration: 10s; animation-delay: -3s; }
+    .float-item:nth-child(6) { bottom: 15%; right: 25%; animation-duration: 12s; animation-delay: -6s; font-size: 3.5rem; }
+    .float-item:nth-child(7) { top: 40%; left: 5%; animation-duration: 9s; animation-delay: -7s; }
+    .float-item:nth-child(8) { bottom: 35%; right: 5%; animation-duration: 7.5s; animation-delay: -2.5s; }
+
+    @keyframes floatItem {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-30px) rotate(5deg); }
+      50% { transform: translateY(-15px) rotate(-3deg); }
+      75% { transform: translateY(-35px) rotate(4deg); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== ABOUT ===== */
+    #about {
+      display: flex;
+      align-items: center;
+      gap: 80px;
+      flex-wrap: wrap;
+    }
+    .about-text { flex: 1; min-width: 320px; }
+    .about-cards {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      min-width: 320px;
+    }
+    .about-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 30px 24px;
+      backdrop-filter: blur(20px);
+      transition: var(--transition);
+      animation: floatCard 6s ease-in-out infinite;
+    }
+    .about-card:nth-child(2) { animation-delay: -1.5s; }
+    .about-card:nth-child(3) { animation-delay: -3s; }
+    .about-card:nth-child(4) { animation-delay: -4.5s; }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .about-card:hover {
+      transform: translateY(-8px) !important;
+      border-color: var(--neon-purple);
+      box-shadow: var(--glow-purple);
+    }
+    .about-card-icon {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      display: inline-block;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .about-card h3 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ===== MENU ===== */
+    #menu { text-align: center; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 60px;
+    }
+    .menu-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 0;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--gradient-1);
+      opacity: 0;
+      transition: opacity var(--transition);
+      z-index: 0;
+    }
+    .menu-card:hover::before { opacity: 0.05; }
+    .menu-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: var(--neon-purple);
+      box-shadow: var(--glow-purple), 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    .menu-card-img {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      background: linear-gradient(135deg, rgba(179, 71, 255, 0.08), rgba(71, 179, 255, 0.08));
+      position: relative;
+      z-index: 1;
+    }
+    .menu-card-body {
+      padding: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .menu-card-body h3 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .menu-card-body p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .menu-card-price {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.3rem;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===== EXPERIENCE ===== */
+    #experience { text-align: center; overflow: hidden; }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+    .exp-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 50px 35px;
+      backdrop-filter: blur(20px);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .exp-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--gradient-1);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+    .exp-card:hover::after { transform: scaleX(1); }
+    .exp-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(179, 71, 255, 0.3);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    .exp-icon {
+      font-size: 3rem;
+      margin-bottom: 24px;
+      display: inline-block;
+    }
+    .exp-card h3 {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+    .exp-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* parallax stripe */
+    .parallax-stripe {
+      padding: 80px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .parallax-stripe::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--gradient-1);
+      opacity: 0.06;
+    }
+    .parallax-stripe .stripe-text {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: clamp(1.6rem, 4vw, 3rem);
+      position: relative;
+    }
+    .parallax-stripe .stripe-text span {
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      display: flex;
+      gap: 60px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .contact-info { flex: 1; min-width: 300px; }
+    .contact-info .info-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .info-icon {
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      color: var(--neon-purple);
+      flex-shrink: 0;
+    }
+    .info-item h4 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .info-item p { color: var(--text-muted); font-size: 0.9rem; }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+      margin-top: 30px;
+    }
+    .social-link {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      color: #fff;
+      background: var(--gradient-1);
+      border-color: transparent;
+      transform: translateY(-4px);
+      box-shadow: var(--glow-purple);
+    }
+
+    /* form */
+    .contact-form-wrapper {
+      flex: 1;
+      min-width: 320px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px;
+      backdrop-filter: blur(20px);
+    }
+    .form-group { margin-bottom: 22px; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--neon-purple);
+      box-shadow: 0 0 20px rgba(179, 71, 255, 0.15);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .btn-submit {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 40px 30px 30px;
+      border-top: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    footer span {
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== LOADING SCREEN ===== */
+    .loader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.6s ease;
+    }
+    .loader.hidden { opacity: 0; pointer-events: none; }
+    .loader-ring {
+      width: 60px; height: 60px;
+      border: 3px solid var(--glass-border);
+      border-top-color: var(--neon-purple);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    .loader-text {
+      margin-top: 20px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== PARTICLE CANVAS ===== */
+    #particleCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      section { padding: 80px 30px; }
+      .section-title { font-size: 2.3rem; }
+      #about { flex-direction: column; gap: 40px; }
+      #contact { flex-direction: column; }
+    }
+    @media (max-width: 768px) {
+      .navbar { padding: 14px 24px; }
+      .nav-links {
+        position: fixed;
+        top: 0; right: -100%;
+        width: 75%;
+        max-width: 320px;
+        height: 100vh;
+        background: rgba(10, 10, 18, 0.97);
+        backdrop-filter: blur(30px);
+        flex-direction: column;
+        padding: 100px 40px;
+        gap: 28px;
+        transition: right var(--transition);
+        border-left: 1px solid var(--glass-border);
+      }
+      .nav-links.open { right: 0; }
+      .menu-toggle { display: flex; }
+      .about-cards { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.4rem; }
+      .experience-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 60px 18px; }
+      .section-title { font-size: 1.8rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .contact-form-wrapper { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <div class="loader-text">SANIYA CAFE</div>
+  </div>
+
+  <!-- CURSOR GLOW -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- BACKGROUND -->
+  <div class="bg-animated"></div>
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">SANIYA CAFE</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="floating-elements">
+      <div class="float-item">☕</div>
+      <div class="float-item">🚀</div>
+      <div class="float-item">✨</div>
+      <div class="float-item">🌌</div>
+      <div class="float-item">☕</div>
+      <div class="float-item">💫</div>
+      <div class="float-item">🪐</div>
+      <div class="float-item">⚡</div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🚀 Zero Gravity Zone</div>
+      <h1 class="hero-title">Welcome to<br /><span>Saniya Cafe</span></h1>
+      <p class="hero-sub">Experience Coffee Beyond Gravity — Where bold flavors<br />meet a futuristic, anti-gravity atmosphere.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-primary">Explore Menu <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#about" class="btn btn-outline">Our Story <i class="fa-solid fa-rocket"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-text">
+      <p class="section-label reveal">About Us</p>
+      <h2 class="section-title reveal">Defying Gravity,<br />One Cup at a Time</h2>
+      <p class="section-desc reveal">
+        Saniya Cafe isn't just a cafe — it's an experience engineered for the bold. Step into a world where
+        coffee floats, sounds morph, and reality bends. Our anti-gravity concept fuses futuristic design
+        with artisan coffee craft, creating a space that feels like the future arrived early.
+      </p>
+    </div>
+    <div class="about-cards">
+      <div class="about-card reveal">
+        <div class="about-card-icon"><i class="fa-solid fa-atom"></i></div>
+        <h3>Zero-G Vibes</h3>
+        <p>Immersive anti-gravity environment with floating décor and levitating displays.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-card-icon"><i class="fa-solid fa-mug-hot"></i></div>
+        <h3>Artisan Brews</h3>
+        <p>Hand-crafted specialty coffee sourced from premium single-origin beans worldwide.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h3>Futuristic Space</h3>
+        <p>Neon-lit interiors, holographic menus, and an atmosphere from another dimension.</p>
+      </div>
+      <div class="about-card reveal">
+        <div class="about-card-icon"><i class="fa-solid fa-headphones"></i></div>
+        <h3>Sonic Ambience</h3>
+        <p>Curated spatial audio that shifts with your mood and the time of day.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <p class="section-label reveal">Our Menu</p>
+    <h2 class="section-title reveal">Crafted for the Bold</h2>
+    <p class="section-desc reveal" style="margin: 0 auto 10px;">Every sip, every bite — engineered to perfection.</p>
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <div class="menu-card-img">☕</div>
+        <div class="menu-card-body">
+          <h3>Nebula Espresso</h3>
+          <p>A double-shot cosmic espresso with dark chocolate undertones and a velvety crema.</p>
+          <div class="menu-card-price">$5.99</div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-img">🍵</div>
+        <div class="menu-card-body">
+          <h3>Gravity Matcha</h3>
+          <p>Ceremonial-grade matcha latte swirled with oat milk and a hint of vanilla.</p>
+          <div class="menu-card-price">$6.49</div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-img">🧁</div>
+        <div class="menu-card-body">
+          <h3>Orbit Cupcakes</h3>
+          <p>Fluffy cupcakes with neon frosting, each inspired by a different planet.</p>
+          <div class="menu-card-price">$4.99</div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-img">🥤</div>
+        <div class="menu-card-body">
+          <h3>Cosmic Cold Brew</h3>
+          <p>24-hour steeped cold brew infused with nitrogen for a silky, frothy finish.</p>
+          <div class="menu-card-price">$6.99</div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-img">🍩</div>
+        <div class="menu-card-body">
+          <h3>Supernova Donuts</h3>
+          <p>Glazed donuts with cosmic sprinkles and a molten caramel core.</p>
+          <div class="menu-card-price">$3.99</div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-img">🍰</div>
+        <div class="menu-card-body">
+          <h3>Dark Matter Cake</h3>
+          <p>Rich dark chocolate cake layered with espresso ganache and stardust glitter.</p>
+          <div class="menu-card-price">$7.49</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label reveal">The Experience</p>
+    <h2 class="section-title reveal">Not Just Coffee.<br />A Dimension Shift.</h2>
+    <p class="section-desc reveal" style="margin: 0 auto 10px;">Step through the portal and enter a realm where physics takes a coffee break.</p>
+    <div class="experience-grid">
+      <div class="exp-card reveal">
+        <div class="exp-icon">🌀</div>
+        <h3>Anti-Gravity Lounge</h3>
+        <p>Suspended seating pods that simulate zero-G while you sip your favorite brew in total relaxation.</p>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-icon">🎆</div>
+        <h3>Holographic Menu</h3>
+        <p>Interact with our 3D holographic menu — spin, zoom, and customize your order in mid-air.</p>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-icon">🌌</div>
+        <h3>Starfield Ceiling</h3>
+        <p>Our LED-mapped ceiling simulates deep space, transitioning from sunrise galaxies to midnight nebulae.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARALLAX STRIPE -->
+  <div class="parallax-stripe reveal">
+    <p class="stripe-text">"The future of coffee is <span>weightless</span>."</p>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-info">
+      <p class="section-label reveal">Get In Touch</p>
+      <h2 class="section-title reveal">Ready to Float?</h2>
+      <p class="section-desc reveal" style="margin-bottom: 40px;">Drop us a message or visit our futuristic space station. We're always open for bold explorers.</p>
+      <div class="info-item reveal">
+        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div><h4>Location</h4><p>42 Nebula Street, Galaxy City</p></div>
+      </div>
+      <div class="info-item reveal">
+        <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+        <div><h4>Email</h4><p>hello@saniyacafe.space</p></div>
+      </div>
+      <div class="info-item reveal">
+        <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+        <div><h4>Phone</h4><p>+1 (800) ZERO-GRV</p></div>
+      </div>
+      <div class="social-links reveal">
+        <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" class="social-link" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="contact-form-wrapper reveal">
+      <form id="contactForm" onsubmit="return handleForm(event);">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="e.g. Astronaut Jane" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="jane@galaxy.space" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us about your cosmic experience..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-submit">Send Transmission <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span>Saniya Cafe</span>. All rights reserved. Defying gravity since day one. 🚀</p>
+  </footer>
+
+  <script>
+    // ===== LOADER =====
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 1200);
+    });
+
+    // ===== CURSOR GLOW =====
+    const cursorGlow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
+
+    // ===== MOBILE MENU =====
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ===== NAVBAR SCROLL =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ===== SCROLL REVEAL =====
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      revealElements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < triggerBottom) {
+          el.classList.add('active');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // ===== PARTICLE CANVAS =====
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.speedY = (Math.random() - 0.5) * 0.4 - 0.15;
+        this.opacity = Math.random() * 0.4 + 0.1;
+        this.hue = Math.random() > 0.5 ? 270 : 210; // purple or blue
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+          this.reset();
+          this.y = canvas.height;
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${this.hue}, 80%, 65%, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      const count = Math.min(80, Math.floor(window.innerWidth / 15));
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateParticles);
+    }
+    initParticles();
+    animateParticles();
+
+    // ===== PARALLAX ON SCROLL =====
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const floatingEls = document.querySelectorAll('.float-item');
+      floatingEls.forEach((el, i) => {
+        const speed = 0.02 + (i * 0.008);
+        el.style.transform = `translateY(${-scrollY * speed}px)`;
+      });
+    });
+
+    // ===== CONTACT FORM =====
+    function handleForm(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.innerHTML = '✓ Transmission Sent! <i class="fa-solid fa-check"></i>';
+      btn.style.background = 'linear-gradient(135deg, #47ffd2, #47b3ff)';
+      setTimeout(() => {
+        btn.innerHTML = 'Send Transmission <i class="fa-solid fa-paper-plane"></i>';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+      return false;
+    }
+
+    // ===== TILT EFFECT ON MENU CARDS =====
+    document.querySelectorAll('.menu-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (y - centerY) / 15;
+        const rotateY = (centerX - x) / 15;
+        card.style.transform = `translateY(-12px) scale(1.02) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  </script>
+</body>
+</html>
